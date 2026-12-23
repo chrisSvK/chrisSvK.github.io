@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rodinná kuchárska kniha</title>
+  <style>
+:root {
+  --bg: #f6f1e7;
+  --bg-accent: #efe7d8;
+  --surface: #fffdf8;
+  --surface-soft: #faf5eb;
+  --border: #dfd3bf;
+  --border-strong: #c9b99e;
+  --text: #271e16;
+  --text-muted: #655546;
+  --accent: #9c4324;
+  --accent-hover: #7f341a;
+  --accent-soft: #f5e5dc;
+  --draft-bg: #fff3d6;
+  --draft-border: #e5c372;
+  --draft-text: #7a4f06;
+  --verified-bg: #e5f1e7;
+  --verified-border: #9bc4a2;
+  --verified-text: #245a30;
+  --shadow: 0 10px 30px rgba(49, 34, 18, 0.08);
+  --radius: 14px;
+  --font-serif: Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-scale: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.print-only {
+  display: none;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(290px, 350px) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.1rem 0.9rem;
+  background: var(--bg-accent);
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.sidebar-header {
+  margin-bottom: 0.9rem;
+}
+
+.brand-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.brand-kicker {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  line-height: 1.18;
+  color: var(--text);
+}
+
+.brand-subtitle {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.font-controls {
+  display: inline-flex;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.btn-icon {
+  min-width: 2.15rem;
+  height: 2.15rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-icon:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.search-wrap {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.search-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 2.3rem 0.55rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.search-input:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.filter-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 0.7rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip {
+  padding: 0.32rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.status-filter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border-radius: 9px;
+  background: rgba(255, 253, 248, 0.7);
+  border: 1px solid var(--border);
+}
+
+.status-btn {
+  padding: 0.3rem 0.4rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.status-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.nav-count-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.1rem 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.nav-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-right: 0.2rem;
+  padding-bottom: 0.6rem;
+}
+
+.nav-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.nav-item:hover {
+  border-color: var(--accent);
+}
+
+.nav-item.active {
+  border-color: var(--accent);
+  background: #fff8f3;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.nav-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nav-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.nav-item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.empty-nav {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+}
+
+.sidebar-footer {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge-draft {
+  background: var(--draft-bg);
+  border: 1px solid var(--draft-border);
+  color: var(--draft-text);
+}
+
+.badge-verified {
+  background: var(--verified-bg);
+  border: 1px solid var(--verified-border);
+  color: var(--verified-text);
+}
+
+/* Main panel */
+.main-panel {
+  padding: 1.5rem 2rem 3rem;
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.welcome-empty {
+  margin-top: 4rem;
+  padding: 2rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+.welcome-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--text);
+}
+
+/* Recipe article */
+.recipe-article {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.65rem 2rem 2rem;
+  box-shadow: var(--shadow);
+}
+
+.recipe-article.is-active {
+  display: block;
+}
+
+.recipe-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.recipe-topbar-actions {
+  margin-left: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.recipe-topbar .btn-back {
+  display: none;
+}
+
+.btn-secondary {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-ghost {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-link {
+  padding: 0.2rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  color: var(--accent-hover);
+}
+
+.recipe-header {
+  padding-bottom: 1.15rem;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 1.4rem;
+}
+
+.recipe-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.recipe-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1.18;
+  color: var(--text);
+}
+
+.recipe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.65rem;
+  border-radius: 7px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.meta-category {
+  background: var(--accent-soft);
+  border-color: #e4c3b4;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.recipe-lead-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.draft-banner {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  background: var(--draft-bg);
+  border: 1px solid var(--draft-border);
+  color: var(--draft-text);
+  font-size: 0.88rem;
+}
+
+/* Content grid */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.92fr) minmax(0, 1.35fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.recipe-section {
+  min-width: 0;
+}
+
+.recipe-section h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.section-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.section-header-row h3 {
+  margin: 0;
+}
+
+.ingredient-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.ingredient-progress {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.recipe-ingredients {
+  padding: 1.1rem 1.15rem;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+h3.ingredient-group {
+  margin: 0.95rem 0 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+h3.ingredient-group:first-of-type {
+  margin-top: 0.25rem;
+}
+
+.ingredient-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ingredient-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s ease;
+}
+
+.ingredient-label:hover {
+  background: rgba(156, 67, 36, 0.06);
+}
+
+.ingredient-checkbox {
+  width: 1.28rem;
+  height: 1.28rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.ingredient-text {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.ingredient-checkbox:checked + .ingredient-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+
+/* Steps */
+.steps-list {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step-counter;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.steps-list li {
+  counter-increment: step-counter;
+  position: relative;
+  padding-left: 2.55rem;
+  font-size: 1.03rem;
+  line-height: 1.55;
+}
+
+.steps-list li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 0;
+  top: 0.08rem;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Notes */
+.recipe-notes {
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  border-radius: 11px;
+  background: #f9f5ee;
+  border-left: 4px solid var(--border-strong);
+}
+
+.recipe-notes h3 {
+  font-size: 1.02rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.recipe-notes ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.recipe-notes li + li {
+  margin-top: 0.28rem;
+}
+
+/* Collapsible original transcription */
+.original-details {
+  margin-top: 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.original-details summary {
+  padding: 0.85rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+}
+
+.original-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.original-details summary::after {
+  content: "▾";
+  font-size: 1rem;
+  transition: transform 0.15s ease;
+}
+
+.original-details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.original-details[open] summary {
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.original-content {
+  padding: 1rem 1.15rem;
+}
+
+.original-quote {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.original-pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+}
+
+.original-pre + .original-pre {
+  margin-top: 0.8rem;
+}
+
+.scan-ref {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.scan-figure {
+  margin: 0.95rem 0 0;
+}
+
+.scan-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.scan-figure figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: rgba(39, 30, 22, 0.06);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+
+/* Tablet & Mobile */
+@media (max-width: 960px) {
+  .recipe-grid {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    overflow: visible;
+  }
+
+  .nav-list {
+    overflow: visible;
+  }
+
+  .main-panel {
+    padding: 0.9rem 0.85rem 2.2rem;
+  }
+
+  .recipe-article {
+    padding: 1.15rem 1.05rem 1.5rem;
+  }
+
+  .recipe-topbar {
+    flex-wrap: wrap;
+  }
+
+  .section-header-row {
+    flex-wrap: wrap;
+  }
+
+  .recipe-title {
+    font-size: 1.6rem;
+  }
+
+  .recipe-topbar .btn-back {
+    display: inline-flex;
+  }
+
+  body[data-view="list"] .main-panel {
+    display: none;
+  }
+
+  body[data-view="detail"] .sidebar {
+    display: none;
+  }
+}
+
+/* Print / A4 PDF styles */
+@page {
+  size: A4;
+  margin: 16mm 15mm 17mm 15mm;
+}
+
+@media print {
+  html {
+    font-size: 10.5pt;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .no-print,
+  .sidebar,
+  .original-details,
+  .welcome-empty,
+  .ingredient-checkbox {
+    display: none !important;
+  }
+
+  .app-shell {
+    display: block !important;
+  }
+
+  .main-panel {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  /* Cover & Table of contents only in full-book mode */
+  body[data-print-mode="all"] .print-cover {
+    display: block !important;
+    padding: 20mm 6mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  body[data-print-mode="single"] .print-cover {
+    display: none !important;
+  }
+
+  .print-cover-kicker {
+    margin: 0 0 0.4rem;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7c351d;
+  }
+
+  .print-cover h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 28pt;
+    line-height: 1.15;
+  }
+
+  .print-cover-meta {
+    margin: 0.5rem 0 2rem;
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .print-toc h2 {
+    font-family: var(--font-serif);
+    font-size: 15pt;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .toc-group {
+    margin-bottom: 0.9rem;
+    break-inside: avoid;
+  }
+
+  .toc-group h3 {
+    margin: 0 0 0.3rem;
+    font-size: 10.5pt;
+    color: #7c351d;
+  }
+
+  .toc-group ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  .toc-group li {
+    margin-bottom: 0.18rem;
+  }
+
+  .toc-draft {
+    font-size: 9pt;
+    color: #777;
+  }
+
+  /* Recipe visibility per print mode */
+  body[data-print-mode="all"] .recipe-article {
+    display: block !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  body[data-print-mode="all"] .recipe-article:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  body[data-print-mode="single"] .recipe-article {
+    display: none !important;
+  }
+
+  body[data-print-mode="single"] .recipe-article.is-active {
+    display: block !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .recipe-header {
+    border-bottom: 1.5pt solid #333;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .recipe-title {
+    font-size: 20pt;
+  }
+
+  .badge-draft {
+    background: #fff !important;
+    border: 1pt solid #999 !important;
+    color: #444 !important;
+  }
+
+  .badge-verified {
+    background: #fff !important;
+    border: 1pt solid #666 !important;
+    color: #222 !important;
+  }
+
+  .draft-banner {
+    background: #f6f6f6 !important;
+    border: 0.75pt solid #bbb !important;
+    color: #333 !important;
+    padding: 0.35rem 0.6rem;
+    font-size: 8.8pt;
+  }
+
+  .recipe-grid {
+    display: grid !important;
+    grid-template-columns: 0.85fr 1.35fr !important;
+    gap: 1.2rem !important;
+  }
+
+  .recipe-ingredients {
+    background: #faf9f6 !important;
+    border: 0.75pt solid #d4cfc5 !important;
+    padding: 0.65rem 0.85rem !important;
+    break-inside: avoid;
+  }
+
+  .ingredient-label {
+    min-height: 0 !important;
+    padding: 0.14rem 0 !important;
+    gap: 0 !important;
+  }
+
+  .ingredient-text::before {
+    content: "• ";
+    color: #7c351d;
+    font-weight: 700;
+  }
+
+  /* Never strike through checked ingredients on paper */
+  .ingredient-checkbox:checked + .ingredient-text {
+    text-decoration: none !important;
+    color: inherit !important;
+    opacity: 1 !important;
+  }
+
+  .recipe-steps,
+  .recipe-notes {
+    break-inside: avoid;
+  }
+
+  .steps-list li {
+    font-size: 10pt;
+    line-height: 1.45;
+    padding-left: 1.85rem;
+  }
+
+  .steps-list li::before {
+    width: 1.35rem;
+    height: 1.35rem;
+    font-size: 8.5pt;
+    background: #eee !important;
+    color: #111 !important;
+    border: 0.5pt solid #bbb;
+  }
+
+  .recipe-notes {
+    background: #f8f8f8 !important;
+    border-left: 2.5pt solid #888 !important;
+    padding: 0.55rem 0.8rem !important;
+    margin-top: 1rem !important;
+  }
+
+  .recipe-section h3 {
+    color: #7c351d !important;
+    break-after: avoid;
+  }
+}
+
+  </style>
+</head>
+<body data-print-mode="all" data-view="list">
+  <!-- Print-only book cover / table of contents (shown only when printing all recipes) -->
+  <section class="print-cover print-only">
+    <p class="print-cover-kicker">Domáca zbierka</p>
+    <h1>Rodinná kuchárska kniha</h1>
+    <p class="print-cover-meta">6 receptov (0 overených, 6 konceptov) · aktualizované 23. decembra 2026</p>
+    <div class="print-toc">
+      <h2>Obsah</h2>
+      <div class="toc-group"><h3>Koláče a pečivo</h3><ul><li>Kysnuté koláče (Marta P.) <span class="toc-draft">(koncept)</span></li></ul></div>
+<div class="toc-group"><h3>Polievky</h3><ul><li>Zelerová polievka <span class="toc-draft">(koncept)</span></li></ul></div>
+<div class="toc-group"><h3>Prívarky a prílohy</h3><ul><li>Kapusta rajčinová <span class="toc-draft">(koncept)</span></li></ul></div>
+<div class="toc-group"><h3>Sladké jedlá</h3><ul><li>Dolky <span class="toc-draft">(koncept)</span></li>
+<li>Parené buchty <span class="toc-draft">(koncept)</span></li></ul></div>
+<div class="toc-group"><h3>Slané jedlá a pečivo</h3><ul><li>Langoše do chladničky <span class="toc-draft">(koncept)</span></li></ul></div>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <aside class="sidebar no-print" aria-label="Zoznam receptov">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div>
+            <p class="brand-kicker">Domáca zbierka</p>
+            <h1 class="brand-title">Rodinná kuchárska kniha</h1>
+          </div>
+          <div class="font-controls" aria-label="Veľkosť písma">
+            <button type="button" class="btn-icon" id="font-dec" title="Zmenšiť písmo" aria-label="Zmenšiť písmo">A−</button>
+            <button type="button" class="btn-icon" id="font-inc" title="Zväčšiť písmo" aria-label="Zväčšiť písmo">A+</button>
+          </div>
+        </div>
+        <p class="brand-subtitle">6 receptov (0 overených, 6 konceptov) · aktualizované 23. decembra 2026</p>
+      </div>
+
+      <div class="search-wrap">
+        <label class="sr-only" for="search-input">Hľadať recept alebo surovinu</label>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Hľadať recept alebo surovinu…"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" class="search-clear" id="search-clear" hidden aria-label="Vymazať vyhľadávanie">×</button>
+      </div>
+
+      <div class="filter-block">
+        <div class="chips" id="category-chips" role="group" aria-label="Kategórie">
+          <button type="button" class="chip active" data-filter-category="all">Všetky (6)</button>
+<button type="button" class="chip" data-filter-category="Koláče a pečivo">Koláče a pečivo (1)</button>
+<button type="button" class="chip" data-filter-category="Polievky">Polievky (1)</button>
+<button type="button" class="chip" data-filter-category="Prívarky a prílohy">Prívarky a prílohy (1)</button>
+<button type="button" class="chip" data-filter-category="Sladké jedlá">Sladké jedlá (2)</button>
+<button type="button" class="chip" data-filter-category="Slané jedlá a pečivo">Slané jedlá a pečivo (1)</button>
+        </div>
+        <div class="status-filter" role="group" aria-label="Stav receptu">
+          <button type="button" class="status-btn active" data-filter-status="all">Všetky</button>
+          <button type="button" class="status-btn" data-filter-status="verified">Overené</button>
+          <button type="button" class="status-btn" data-filter-status="draft">Koncepty</button>
+        </div>
+      </div>
+
+      <div class="nav-count-row">
+        <span id="visible-count">6 receptov</span>
+        <button type="button" class="btn-link" id="print-all-btn">Vytlačiť celú knihu</button>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button type="button" class="nav-item" data-slug="kysnute-kolace-marta-p" data-category="Koláče a pečivo" data-status="draft" data-search="kysnute kolace (marta p.) kolace a pecivo v originali je dvojito podciarknuta polohruba muka. 1 kg hladkej alebo polohrubej muky (v originali podciarknuta polohruba) 1 kvasnice (pravdepodobne 1 kocka) 7 dl mlieka 1 prasok do peciva 2 dl oleja 1 lyzicka soli 4 lyzice cukru vsetko spolu zmiesame a nechame chvilu kysnut. potom nechame este trochu kysnut na plechu. v originali pri „1 kvasnice“ nie je uvedena jednotka ani hmotnost (zvycajne 1 kocka). pri „2 dl oleja“ je medzi cislicou 2 a „dl“ drobne preskrtnutie. chyba udaj o naplni, posypke, teplote a case pecenia. v pravom hornom rohu je uvedene meno marta p."><span class="nav-item-top"><span class="nav-title">Kysnuté koláče (Marta P.)</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Koláče a pečivo</span></span></button>
+<button type="button" class="nav-item" data-slug="zelerova-polievka" data-category="Polievky" data-status="draft" data-search="zelerova polievka polievky  zeler (v originali „celer“, mnozstvo neuvedene) olej sol (mnozstvo neuvedene) trochu korenia voda (mnozstvo neuvedene) bujon (mnozstvo neuvedene) hladka muka (na zaprazku) na drobno nakrajane kocky zeleru dame na olej podusit. pridame sol a trochu korenia. podlejeme vodou, pridame bujon a nechame povarit. nakoniec urobime zaprazku z oleja a hladkej muky. tento recept je napisany na tej istej strane zosita pod receptom dolky. v originali je uvedene iba „trochu korenia“ (povodny starsi prepis uvadzal aj „vegeta“, co vsak zo skenu nevyplyva, preto bola odstranena). slova „pridame bujon“ su dopisane medzi riadkami medzi „podlejeme vodou a nechame“ a „povarit urobime zasmazku“. mnozstvo zeleru, vody, bujonu ani zaprazky nie je uvedene."><span class="nav-item-top"><span class="nav-title">Zelerová polievka</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Polievky</span></span></button>
+<button type="button" class="nav-item" data-slug="kapusta-rajcinova" data-category="Prívarky a prílohy" data-status="draft" data-search="kapusta rajcinova privarky a prilohy  postruhana kapusta (mnozstvo neuvedene) trochu vody sol (mnozstvo neuvedene) rasca (kmin) (mnozstvo neuvedene) rajcinovy pretlak (mnozstvo neuvedene) suroviny na zaprazku (v originali iba „zasmazku“, bez rozpisu) postruhanu kapustu dame varit do trochy vody. pridame sol a rascu (kmin). varime 10 – 15 minut. pridame rajcinovy pretlak a trochu povarime. nakoniec urobime zaprazku, pridame ju do kapusty a nechame zovriet a povarit. v originali nie su uvedene mnozstva kapusty, vody, korenia ani rajcinoveho pretlaku. zaprazka („zasmazka“) sa bezne robi z oleja a muky, v zosite vsak jej presne zlozenie uvedene nie je. pod tymto receptom je na strane napisany iba prazdny nadpis „kelova polievka“ bez dalsieho textu."><span class="nav-item-top"><span class="nav-title">Kapusta rajčinová</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Prívarky a prílohy</span></span></button>
+<button type="button" class="nav-item" data-slug="dolky" data-category="Sladké jedlá" data-status="draft" data-search="dolky sladke jedla  kvasok trochu vlazneho mlieka cukor (mnozstvo neuvedene) 1/2 kocky kvasnic cesto polohruba muka (asi 1/2 kg) 1 vajce sol (mnozstvo neuvedene) asi 5 lyzic krystaloveho cukru vlazne mlieko (mnozstvo neuvedene) olej (na smazenie) z vlazneho mlieka, cukru a polovice kocky kvasnic pripravime kvasok. zmiesame polohrubu muku, vajce, sol a krystalovy cukor. pridame kvasok a postupne prilievame vlazne mlieko (podla potreby aj muku). cesto nechame nakysnut. smazime z oboch stran na oleji. na tej istej strane zosita pod tymto receptom je aj recept zelerova polievka. presne mnozstvo mlieka a cukru do kvasku, mlieka do cesta ani cas kysnutia nie su v originali uvedene. sipka zo spodnej poznamky „podla potr. aj muku“ vedie k riadku o prilievani vlazneho mlieka."><span class="nav-item-top"><span class="nav-title">Dolky</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Sladké jedlá</span></span></button>
+<button type="button" class="nav-item" data-slug="parene-buchty" data-category="Sladké jedlá" data-status="draft" data-search="parene buchty sladke jedla  2 dl mlieka (v originali opravene) 1/2 kvasnic (pravdepodobne 1/2 kocky) trochu krystaloveho cukru 350 g polohrubej muky trochu soli 1 vajce dzem (na plnenie, spomenuty v postupe) olej (na potretie, spomenuty v postupe) nechame nakysnut (priprava cesta z uvedenych surovin nie je rozpisana). cesto rozvalkame. pokrajame na kocky. naplnime dzemom a nechame este chvilu kysnut. dame parit na 8 minut. potrieme olejom. pri mlieku je cislica na zaciatku prepisovana (citatelna ako 2 dl) a za slovom „mlieka“ je preskrtnuty udaj – oplati sa overit pri peceni/pareni. pri „1/2 - kvasnic“ nie je uvedena jednotka (pravdepodobne 1/2 kocky). dzem a olej su spomenute az v postupe, bez mnozstva."><span class="nav-item-top"><span class="nav-title">Parené buchty</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Sladké jedlá</span><span class="nav-meta">asi 9 ks</span></span></button>
+<button type="button" class="nav-item" data-slug="langose-do-chladnicky" data-category="Slané jedlá a pečivo" data-status="draft" data-search="langose do chladnicky slane jedla a pecivo  1 kg hladkej muky 1/2 l vlazneho mlieka 1 pochutkova smotana 30 g kvasnic (nejasne – v originali prepisovane) trochu krystaloveho cukru (ku kvasku s mliekom a kvasnicami) 2 male lyzicky soli (postup na papieri chyba – potrebne doplnit po overeni s maminou.) na papieri je zapisany iba zoznam surovin bez postupu, casu kysnutia a udajov o skladovani v chladnicke ci smazeni. vlazne mlieko a kvasnice su v originali spojene sipkou/zatvorkou k poznamke „trosku cukru kr.“ (na pripravu kvasku). mnozstvo kvasnic je v rukopise preskrtnute/prepisovane (citatelna je cislica 3, pravdepodobne oprava medzi 30 g a 40 g)."><span class="nav-item-top"><span class="nav-title">Langoše do chladničky</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Slané jedlá a pečivo</span></span></button>
+      </nav>
+
+      <div class="empty-nav" id="empty-nav" hidden>
+        Nenašiel sa žiadny recept. Skús upraviť vyhľadávanie alebo filter.
+      </div>
+
+      <footer class="sidebar-footer">
+        Offline verzia (bez skenov) · 23. decembra 2026
+      </footer>
+    </aside>
+
+    <main class="main-panel" id="main-panel">
+      <div class="welcome-empty no-print" id="welcome-empty" hidden>
+        <p class="welcome-title">Vyber recept zo zoznamu</p>
+        <p>Použi vyhľadávanie podľa názvu alebo surovín a filtruj podľa kategórie.</p>
+      </div>
+      <article class="recipe-article" id="recept-kysnute-kolace-marta-p" data-slug="kysnute-kolace-marta-p" data-category="Koláče a pečivo" data-status="draft">
+  <div class="recipe-topbar no-print">
+    <button type="button" class="btn btn-ghost btn-back" data-action="back">← Späť na recepty</button>
+    <div class="recipe-topbar-actions">
+      <button type="button" class="btn btn-secondary" data-action="print-single" data-slug="kysnute-kolace-marta-p">Vytlačiť tento recept</button>
+    </div>
+  </div>
+  <header class="recipe-header">
+    <div class="recipe-title-row">
+      <h2 class="recipe-title">Kysnuté koláče (Marta P.)</h2>
+      <span class="badge badge-draft">Koncept</span>
+    </div>
+    <div class="recipe-meta"><span class="meta-chip meta-category">Koláče a pečivo</span></div>
+    <p class="recipe-lead-note">V origináli je dvojito podčiarknutá polohrubá múka.</p>
+    <div class="draft-banner" role="note">Koncept zo zošita – pred zaradením medzi overené recepty skontroluj poznámky nižšie.</div>
+  </header>
+  <div class="recipe-grid">
+    <section class="recipe-section recipe-ingredients">
+      <div class="section-header-row">
+        <h3>Ingrediencie</h3>
+        <div class="ingredient-controls no-print" data-slug="kysnute-kolace-marta-p">
+          <span class="ingredient-progress" data-progress-for="kysnute-kolace-marta-p">0 / 7</span>
+          <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="kysnute-kolace-marta-p">Resetovať</button>
+        </div>
+      </div>
+      <ul class="ingredient-list">
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:0"><span class="ingredient-text">1 kg hladkej alebo polohrubej múky <em>(v origináli podčiarknutá polohrubá)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:1"><span class="ingredient-text">1 kvasnice <em>(pravdepodobne 1 kocka)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:2"><span class="ingredient-text">7 dl mlieka</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:3"><span class="ingredient-text">1 prášok do pečiva</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:4"><span class="ingredient-text">2 dl oleja</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:5"><span class="ingredient-text">1 lyžička soli</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:6"><span class="ingredient-text">4 lyžice cukru</span></label></li>
+</ul>
+    </section>
+    <section class="recipe-section recipe-steps">
+      <h3>Postup</h3>
+      <ol class="steps-list">
+<li>Všetko spolu zmiešame a necháme chvíľu kysnúť.</li>
+<li>Potom necháme ešte trochu kysnúť na plechu.</li>
+</ol>
+    </section>
+  </div>
+  <section class="recipe-section recipe-notes">
+    <h3>Poznámky zo zošita</h3>
+    <ul>
+<li>V origináli pri „1 kvasnice“ nie je uvedená jednotka ani hmotnosť (zvyčajne 1 kocka).</li>
+<li>Pri „2 dl oleja“ je medzi číslicou 2 a „dl“ drobné preškrtnutie.</li>
+<li>Chýba údaj o náplni, posýpke, teplote a čase pečenia.</li>
+<li>V pravom hornom rohu je uvedené meno <strong>Marta P.</strong></li>
+</ul>
+  </section>
+  <details class="original-details no-print">
+    <summary>Zobraziť pôvodný prepis zo zošita</summary>
+    <div class="original-content">
+      <blockquote class="original-quote"><pre class="original-pre">MARTA P.
+KYSNUTÉ KOLÁČE</pre>
+<pre class="original-pre">1 kg (HL.) ALEBO POLOHRUBEJ MÚKY
+1 kvasnice
+7 dl MLIEKA
+1 PRÁŠOK DO PEČIVA
+2 dl OLEJA
+1 LYŽIČKA SOLI
+4 LYŽICE CUKRU</pre>
+<pre class="original-pre">VŠETKO SPOLU ZMIEŠAME A
+NECHÁME CHVÍĽU KYSNÚŤ.
+POTOM NECHÁME TROCHU
+KYSNÚŤ NA PLECHU.</pre></blockquote>
+      <p class="scan-ref">Zdrojový sken v repozitári: <code>assets/scans/kysnute-kolace-marta-p.jpg</code></p>
+    </div>
+  </details>
+</article>
+<article class="recipe-article" id="recept-zelerova-polievka" data-slug="zelerova-polievka" data-category="Polievky" data-status="draft">
+  <div class="recipe-topbar no-print">
+    <button type="button" class="btn btn-ghost btn-back" data-action="back">← Späť na recepty</button>
+    <div class="recipe-topbar-actions">
+      <button type="button" class="btn btn-secondary" data-action="print-single" data-slug="zelerova-polievka">Vytlačiť tento recept</button>
+    </div>
+  </div>
+  <header class="recipe-header">
+    <div class="recipe-title-row">
+      <h2 class="recipe-title">Zelerová polievka</h2>
+      <span class="badge badge-draft">Koncept</span>
+    </div>
+    <div class="recipe-meta"><span class="meta-chip meta-category">Polievky</span></div>
+    
+    <div class="draft-banner" role="note">Koncept zo zošita – pred zaradením medzi overené recepty skontroluj poznámky nižšie.</div>
+  </header>
+  <div class="recipe-grid">
+    <section class="recipe-section recipe-ingredients">
+      <div class="section-header-row">
+        <h3>Ingrediencie</h3>
+        <div class="ingredient-controls no-print" data-slug="zelerova-polievka">
+          <span class="ingredient-progress" data-progress-for="zelerova-polievka">0 / 7</span>
+          <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="zelerova-polievka">Resetovať</button>
+        </div>
+      </div>
+      <ul class="ingredient-list">
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="zelerova-polievka:0"><span class="ingredient-text">zeler <em>(v origináli „celer“, množstvo neuvedené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="zelerova-polievka:1"><span class="ingredient-text">olej</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="zelerova-polievka:2"><span class="ingredient-text">soľ <em>(množstvo neuvedené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="zelerova-polievka:3"><span class="ingredient-text">trochu korenia</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="zelerova-polievka:4"><span class="ingredient-text">voda <em>(množstvo neuvedené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="zelerova-polievka:5"><span class="ingredient-text">bujón <em>(množstvo neuvedené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="zelerova-polievka:6"><span class="ingredient-text">hladká múka <em>(na zápražku)</em></span></label></li>
+</ul>
+    </section>
+    <section class="recipe-section recipe-steps">
+      <h3>Postup</h3>
+      <ol class="steps-list">
+<li>Na drobno nakrájané kocky zeleru dáme na olej podusiť.</li>
+<li>Pridáme soľ a trochu korenia.</li>
+<li>Podlejeme vodou, pridáme bujón a necháme povariť.</li>
+<li>Nakoniec urobíme zápražku z oleja a hladkej múky.</li>
+</ol>
+    </section>
+  </div>
+  <section class="recipe-section recipe-notes">
+    <h3>Poznámky zo zošita</h3>
+    <ul>
+<li>Tento recept je napísaný na tej istej strane zošita pod receptom <strong>Dolky</strong>.</li>
+<li>V origináli je uvedené iba „trochu korenia“ (pôvodný starší prepis uvádzal aj „vegeta“, čo však zo skenu nevyplýva, preto bola odstránená).</li>
+<li>Slová „pridáme bujón“ sú dopísané medzi riadkami medzi „Podlejeme vodou a necháme“ a „povariť urobíme zásmažku“.</li>
+<li>Množstvo zeleru, vody, bujónu ani zápražky nie je uvedené.</li>
+</ul>
+  </section>
+  <details class="original-details no-print">
+    <summary>Zobraziť pôvodný prepis zo zošita</summary>
+    <div class="original-content">
+      <blockquote class="original-quote"><pre class="original-pre">CELEROVÁ POLIEVKA.
+na drobno nakr. kocky celeru,
+dáme na olej podusiť.
+Pridáme soľ a trochu korenia.
+Podlejeme vodou a necháme
+povariť pridáme bujón
+urobíme zásmažku
+(oleja hl. múku).</pre></blockquote>
+      <p class="scan-ref">Zdrojový sken v repozitári: <code>assets/scans/dolky-a-zelerova-polievka.jpg</code></p>
+    </div>
+  </details>
+</article>
+<article class="recipe-article" id="recept-kapusta-rajcinova" data-slug="kapusta-rajcinova" data-category="Prívarky a prílohy" data-status="draft">
+  <div class="recipe-topbar no-print">
+    <button type="button" class="btn btn-ghost btn-back" data-action="back">← Späť na recepty</button>
+    <div class="recipe-topbar-actions">
+      <button type="button" class="btn btn-secondary" data-action="print-single" data-slug="kapusta-rajcinova">Vytlačiť tento recept</button>
+    </div>
+  </div>
+  <header class="recipe-header">
+    <div class="recipe-title-row">
+      <h2 class="recipe-title">Kapusta rajčinová</h2>
+      <span class="badge badge-draft">Koncept</span>
+    </div>
+    <div class="recipe-meta"><span class="meta-chip meta-category">Prívarky a prílohy</span></div>
+    
+    <div class="draft-banner" role="note">Koncept zo zošita – pred zaradením medzi overené recepty skontroluj poznámky nižšie.</div>
+  </header>
+  <div class="recipe-grid">
+    <section class="recipe-section recipe-ingredients">
+      <div class="section-header-row">
+        <h3>Ingrediencie</h3>
+        <div class="ingredient-controls no-print" data-slug="kapusta-rajcinova">
+          <span class="ingredient-progress" data-progress-for="kapusta-rajcinova">0 / 6</span>
+          <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="kapusta-rajcinova">Resetovať</button>
+        </div>
+      </div>
+      <ul class="ingredient-list">
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kapusta-rajcinova:0"><span class="ingredient-text">postrúhaná kapusta <em>(množstvo neuvedené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kapusta-rajcinova:1"><span class="ingredient-text">trochu vody</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kapusta-rajcinova:2"><span class="ingredient-text">soľ <em>(množstvo neuvedené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kapusta-rajcinova:3"><span class="ingredient-text">rasca (kmín) <em>(množstvo neuvedené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kapusta-rajcinova:4"><span class="ingredient-text">rajčinový pretlak <em>(množstvo neuvedené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kapusta-rajcinova:5"><span class="ingredient-text">suroviny na zápražku <em>(v origináli iba „zásmažku“, bez rozpisu)</em></span></label></li>
+</ul>
+    </section>
+    <section class="recipe-section recipe-steps">
+      <h3>Postup</h3>
+      <ol class="steps-list">
+<li>Postrúhanú kapustu dáme variť do trochy vody.</li>
+<li>Pridáme soľ a rascu (kmín). Varíme 10 – 15 minút.</li>
+<li>Pridáme rajčinový pretlak a trochu povaríme.</li>
+<li>Nakoniec urobíme zápražku, pridáme ju do kapusty a necháme zovrieť a povariť.</li>
+</ol>
+    </section>
+  </div>
+  <section class="recipe-section recipe-notes">
+    <h3>Poznámky zo zošita</h3>
+    <ul>
+<li>V origináli nie sú uvedené množstvá kapusty, vody, korenia ani rajčinového pretlaku.</li>
+<li>Zápražka („zásmažka“) sa bežne robí z oleja a múky, v zošite však jej presné zloženie uvedené nie je.</li>
+<li>Pod týmto receptom je na strane napísaný iba prázdny nadpis <strong>„Kelová polievka“</strong> bez ďalšieho textu.</li>
+</ul>
+  </section>
+  <details class="original-details no-print">
+    <summary>Zobraziť pôvodný prepis zo zošita</summary>
+    <div class="original-content">
+      <blockquote class="original-quote"><pre class="original-pre">KAPUSTA RAJČINOVÁ</pre>
+<pre class="original-pre">DÁME VARIŤ KAPUSTU POSTRÚHANÚ
+DO TROCHU VODY. PRIDÁME SOĽ, KMÍN.
+10–15 MIN. VARÍME.
+PRIDÁME RAJČINOVÝ PRETLAK A
+TROCHU POVARÍME. NAKONIEC
+UROBÍME ZÁSMAŽKU A NECHÁME
+ZOVRIEŤ A POVARIŤ.</pre>
+<pre class="original-pre">KELOVÁ POLIEVKA</pre></blockquote>
+      <p class="scan-ref">Zdrojový sken v repozitári: <code>assets/scans/kapusta-rajcinova.jpg</code></p>
+    </div>
+  </details>
+</article>
+<article class="recipe-article" id="recept-dolky" data-slug="dolky" data-category="Sladké jedlá" data-status="draft">
+  <div class="recipe-topbar no-print">
+    <button type="button" class="btn btn-ghost btn-back" data-action="back">← Späť na recepty</button>
+    <div class="recipe-topbar-actions">
+      <button type="button" class="btn btn-secondary" data-action="print-single" data-slug="dolky">Vytlačiť tento recept</button>
+    </div>
+  </div>
+  <header class="recipe-header">
+    <div class="recipe-title-row">
+      <h2 class="recipe-title">Dolky</h2>
+      <span class="badge badge-draft">Koncept</span>
+    </div>
+    <div class="recipe-meta"><span class="meta-chip meta-category">Sladké jedlá</span></div>
+    
+    <div class="draft-banner" role="note">Koncept zo zošita – pred zaradením medzi overené recepty skontroluj poznámky nižšie.</div>
+  </header>
+  <div class="recipe-grid">
+    <section class="recipe-section recipe-ingredients">
+      <div class="section-header-row">
+        <h3>Ingrediencie</h3>
+        <div class="ingredient-controls no-print" data-slug="dolky">
+          <span class="ingredient-progress" data-progress-for="dolky">0 / 9</span>
+          <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="dolky">Resetovať</button>
+        </div>
+      </div>
+      <h3 class="ingredient-group">Kvások</h3>
+<ul class="ingredient-list">
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="dolky:0"><span class="ingredient-text">trochu vlažného mlieka</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="dolky:1"><span class="ingredient-text">cukor <em>(množstvo neuvedené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="dolky:2"><span class="ingredient-text">1/2 kocky kvasníc</span></label></li>
+</ul>
+<h3 class="ingredient-group">Cesto</h3>
+<ul class="ingredient-list">
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="dolky:3"><span class="ingredient-text">polohrubá múka (asi 1/2 kg)</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="dolky:4"><span class="ingredient-text">1 vajce</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="dolky:5"><span class="ingredient-text">soľ <em>(množstvo neuvedené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="dolky:6"><span class="ingredient-text">asi 5 lyžíc kryštálového cukru</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="dolky:7"><span class="ingredient-text">vlažné mlieko <em>(množstvo neuvedené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="dolky:8"><span class="ingredient-text">olej (na smaženie)</span></label></li>
+</ul>
+    </section>
+    <section class="recipe-section recipe-steps">
+      <h3>Postup</h3>
+      <ol class="steps-list">
+<li>Z vlažného mlieka, cukru a polovice kocky kvasníc pripravíme kvások.</li>
+<li>Zmiešame polohrubú múku, vajce, soľ a kryštálový cukor.</li>
+<li>Pridáme kvások a postupne prilievame vlažné mlieko <em>(podľa potreby aj múku)</em>.</li>
+<li>Cesto necháme nakysnúť.</li>
+<li>Smažíme z oboch strán na oleji.</li>
+</ol>
+    </section>
+  </div>
+  <section class="recipe-section recipe-notes">
+    <h3>Poznámky zo zošita</h3>
+    <ul>
+<li>Na tej istej strane zošita pod týmto receptom je aj recept <strong>Zelerová polievka</strong>.</li>
+<li>Presné množstvo mlieka a cukru do kvásku, mlieka do cesta ani čas kysnutia nie sú v origináli uvedené.</li>
+<li>Šípka zo spodnej poznámky „podľa potr. aj múku“ vedie k riadku o prilievaní vlažného mlieka.</li>
+</ul>
+  </section>
+  <details class="original-details no-print">
+    <summary>Zobraziť pôvodný prepis zo zošita</summary>
+    <div class="original-content">
+      <blockquote class="original-quote"><pre class="original-pre">DOLKY.
+TROCHU MLIEKA, CUKRU A PÓL KOCKY
+KVASNÍC. (VLAŽNÉ)</pre>
+<pre class="original-pre">POLOHRUBÚ MÚKU (ASI PÓL KILA)
+1 VAJCO, SOĽ, CUKOR KRYŠ. ASI 5 LYŽ.
+SPOLU TO ZMIEŠAME, A PRIDÁVAME
+VLAŽNÉ MLIEKO. NECHÁME NAKYSNÚŤ
+A SMAŽÍME Z OBOCH STRÁN NA
+OLEJI.
+→ PODĽA POTR. AJ MÚKU.</pre></blockquote>
+      <p class="scan-ref">Zdrojový sken v repozitári: <code>assets/scans/dolky-a-zelerova-polievka.jpg</code></p>
+    </div>
+  </details>
+</article>
+<article class="recipe-article" id="recept-parene-buchty" data-slug="parene-buchty" data-category="Sladké jedlá" data-status="draft">
+  <div class="recipe-topbar no-print">
+    <button type="button" class="btn btn-ghost btn-back" data-action="back">← Späť na recepty</button>
+    <div class="recipe-topbar-actions">
+      <button type="button" class="btn btn-secondary" data-action="print-single" data-slug="parene-buchty">Vytlačiť tento recept</button>
+    </div>
+  </div>
+  <header class="recipe-header">
+    <div class="recipe-title-row">
+      <h2 class="recipe-title">Parené buchty</h2>
+      <span class="badge badge-draft">Koncept</span>
+    </div>
+    <div class="recipe-meta"><span class="meta-chip meta-category">Sladké jedlá</span><span class="meta-chip">Množstvo: asi 9 ks</span></div>
+    
+    <div class="draft-banner" role="note">Koncept zo zošita – pred zaradením medzi overené recepty skontroluj poznámky nižšie.</div>
+  </header>
+  <div class="recipe-grid">
+    <section class="recipe-section recipe-ingredients">
+      <div class="section-header-row">
+        <h3>Ingrediencie</h3>
+        <div class="ingredient-controls no-print" data-slug="parene-buchty">
+          <span class="ingredient-progress" data-progress-for="parene-buchty">0 / 8</span>
+          <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="parene-buchty">Resetovať</button>
+        </div>
+      </div>
+      <ul class="ingredient-list">
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="parene-buchty:0"><span class="ingredient-text">2 dl mlieka <em>(v origináli opravené)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="parene-buchty:1"><span class="ingredient-text">1/2 kvasníc <em>(pravdepodobne 1/2 kocky)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="parene-buchty:2"><span class="ingredient-text">trochu kryštálového cukru</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="parene-buchty:3"><span class="ingredient-text">350 g polohrubej múky</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="parene-buchty:4"><span class="ingredient-text">trochu soli</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="parene-buchty:5"><span class="ingredient-text">1 vajce</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="parene-buchty:6"><span class="ingredient-text">džem <em>(na plnenie, spomenutý v postupe)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="parene-buchty:7"><span class="ingredient-text">olej <em>(na potretie, spomenutý v postupe)</em></span></label></li>
+</ul>
+    </section>
+    <section class="recipe-section recipe-steps">
+      <h3>Postup</h3>
+      <ol class="steps-list">
+<li>Necháme nakysnúť <em>(príprava cesta z uvedených surovín nie je rozpísaná)</em>.</li>
+<li>Cesto rozvaľkáme.</li>
+<li>Pokrájame na kocky.</li>
+<li>Naplníme džemom a necháme ešte chvíľu kysnúť.</li>
+<li>Dáme pariť na 8 minút.</li>
+<li>Potrieme olejom.</li>
+</ol>
+    </section>
+  </div>
+  <section class="recipe-section recipe-notes">
+    <h3>Poznámky zo zošita</h3>
+    <ul>
+<li>Pri mlieku je číslica na začiatku prepisovaná (čitateľná ako 2 dl) a za slovom „MLIEKA“ je preškrtnutý údaj – oplatí sa overiť pri pečení/parení.</li>
+<li>Pri „1/2 - KVASNÍC“ nie je uvedená jednotka (pravdepodobne 1/2 kocky).</li>
+<li>Džem a olej sú spomenuté až v postupe, bez množstva.</li>
+</ul>
+  </section>
+  <details class="original-details no-print">
+    <summary>Zobraziť pôvodný prepis zo zošita</summary>
+    <div class="original-content">
+      <blockquote class="original-quote"><pre class="original-pre">PARENÉ BUCHTY</pre>
+<pre class="original-pre">2 dl - MLIEKA - [preškrtnuté]
+1/2 - KVASNÍC + TROCHU CUKRU KR.
+350 g - POLOHRUBEJ MÚKY
+TROCHU SOLI
+1 VAJCE            (Asi 9 ks buchiet)</pre>
+<pre class="original-pre">POSTUP - NECHÁME NAKYSNÚŤ
+       - CESTO ROZVAĽKÁME
+       - POKRÁJAME NA KOCKY
+       - DŽEM A NECH. EŠTE CHVÍĽU
+         KYSNÚŤ
+       - DÁME PARIŤ NA 8 min.
+         POTRIEME OLEJOM.</pre></blockquote>
+      <p class="scan-ref">Zdrojový sken v repozitári: <code>assets/scans/parene-buchty.jpg</code></p>
+    </div>
+  </details>
+</article>
+<article class="recipe-article" id="recept-langose-do-chladnicky" data-slug="langose-do-chladnicky" data-category="Slané jedlá a pečivo" data-status="draft">
+  <div class="recipe-topbar no-print">
+    <button type="button" class="btn btn-ghost btn-back" data-action="back">← Späť na recepty</button>
+    <div class="recipe-topbar-actions">
+      <button type="button" class="btn btn-secondary" data-action="print-single" data-slug="langose-do-chladnicky">Vytlačiť tento recept</button>
+    </div>
+  </div>
+  <header class="recipe-header">
+    <div class="recipe-title-row">
+      <h2 class="recipe-title">Langoše do chladničky</h2>
+      <span class="badge badge-draft">Koncept</span>
+    </div>
+    <div class="recipe-meta"><span class="meta-chip meta-category">Slané jedlá a pečivo</span></div>
+    
+    <div class="draft-banner" role="note">Koncept zo zošita – pred zaradením medzi overené recepty skontroluj poznámky nižšie.</div>
+  </header>
+  <div class="recipe-grid">
+    <section class="recipe-section recipe-ingredients">
+      <div class="section-header-row">
+        <h3>Ingrediencie</h3>
+        <div class="ingredient-controls no-print" data-slug="langose-do-chladnicky">
+          <span class="ingredient-progress" data-progress-for="langose-do-chladnicky">0 / 6</span>
+          <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="langose-do-chladnicky">Resetovať</button>
+        </div>
+      </div>
+      <ul class="ingredient-list">
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="langose-do-chladnicky:0"><span class="ingredient-text">1 kg hladkej múky</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="langose-do-chladnicky:1"><span class="ingredient-text">1/2 l vlažného mlieka</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="langose-do-chladnicky:2"><span class="ingredient-text">1 pochúťková smotana</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="langose-do-chladnicky:3"><span class="ingredient-text">30 g kvasníc <em>(nejasné – v origináli prepisované)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="langose-do-chladnicky:4"><span class="ingredient-text">trochu kryštálového cukru <em>(ku kvásku s mliekom a kvasnicami)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="langose-do-chladnicky:5"><span class="ingredient-text">2 malé lyžičky soli</span></label></li>
+</ul>
+    </section>
+    <section class="recipe-section recipe-steps">
+      <h3>Postup</h3>
+      <ol class="steps-list">
+<li><em>(Postup na papieri chýba – potrebné doplniť po overení s maminou.)</em></li>
+</ol>
+    </section>
+  </div>
+  <section class="recipe-section recipe-notes">
+    <h3>Poznámky zo zošita</h3>
+    <ul>
+<li>Na papieri je zapísaný iba zoznam surovín bez postupu, času kysnutia a údajov o skladovaní v chladničke či smažení.</li>
+<li>Vlažné mlieko a kvasnice sú v origináli spojené šípkou/zátvorkou k poznámke „trošku cukru kr.“ (na prípravu kvásku).</li>
+<li>Množstvo kvasníc je v rukopise preškrtnuté/prepisované (čitateľná je číslica 3, pravdepodobne oprava medzi 30 g a 40 g).</li>
+</ul>
+  </section>
+  <details class="original-details no-print">
+    <summary>Zobraziť pôvodný prepis zo zošita</summary>
+    <div class="original-content">
+      <blockquote class="original-quote"><pre class="original-pre">Langoše do chladničky.
+1 kg HL. MÚKY
+1/2 l MLIEKA VLAŽNÉ   \
+                       → TROŠKU CUKRU KR.
+1 POCH. SMOTANY       /
+3[preškrtnuté] g KVASNÍC
+2 m. l. soli</pre></blockquote>
+      <p class="scan-ref">Zdrojový sken v repozitári: <code>assets/scans/langose-do-chladnicky.jpg</code></p>
+    </div>
+  </details>
+</article>
+    </main>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+
+  const STORAGE_PREFIX = 'cookingBook:checked:';
+  const FONT_SCALE_KEY = 'cookingBook:fontScale';
+  const MOBILE_BREAKPOINT = 860;
+
+  const state = {
+    category: 'all',
+    status: 'all',
+    query: '',
+    activeSlug: null,
+  };
+
+  const body = document.body;
+  const searchInput = document.getElementById('search-input');
+  const searchClear = document.getElementById('search-clear');
+  const categoryChips = Array.from(document.querySelectorAll('[data-filter-category]'));
+  const statusButtons = Array.from(document.querySelectorAll('[data-filter-status]'));
+  const navItems = Array.from(document.querySelectorAll('.nav-item'));
+  const articles = Array.from(document.querySelectorAll('.recipe-article'));
+  const emptyNav = document.getElementById('empty-nav');
+  const visibleCount = document.getElementById('visible-count');
+  const welcomeEmpty = document.getElementById('welcome-empty');
+  const printAllBtn = document.getElementById('print-all-btn');
+  const fontDecBtn = document.getElementById('font-dec');
+  const fontIncBtn = document.getElementById('font-inc');
+
+  function normalize(value) {
+    return String(value || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  function safeReadStorage(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function safeWriteStorage(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore storage errors (private mode / restricted offline viewers)
+    }
+  }
+
+  function pluralRecipes(count) {
+    if (count === 1) return '1 recept';
+    if (count >= 2 && count <= 4) return count + ' recepty';
+    return count + ' receptov';
+  }
+
+  function isMobile() {
+    return window.innerWidth <= MOBILE_BREAKPOINT;
+  }
+
+  // Font size adjustment for kitchen readability
+  function applyFontScale(scale) {
+    const clamped = Math.max(0.9, Math.min(1.35, Math.round(scale * 100) / 100));
+    document.documentElement.style.setProperty('--font-scale', String(clamped));
+    safeWriteStorage(FONT_SCALE_KEY, clamped);
+    return clamped;
+  }
+
+  let fontScale = Number(safeReadStorage(FONT_SCALE_KEY, 1)) || 1;
+  fontScale = applyFontScale(fontScale);
+
+  fontDecBtn.addEventListener('click', function () {
+    fontScale = applyFontScale(fontScale - 0.1);
+  });
+
+  fontIncBtn.addEventListener('click', function () {
+    fontScale = applyFontScale(fontScale + 0.1);
+  });
+
+  // Checkable ingredients persisted in localStorage
+  function updateProgress(slug) {
+    const article = articles.find((a) => a.dataset.slug === slug);
+    if (!article) return;
+    const boxes = Array.from(article.querySelectorAll('.ingredient-checkbox'));
+    const checked = boxes.filter((b) => b.checked).length;
+    const label = article.querySelector('[data-progress-for="' + slug + '"]');
+    if (label) {
+      label.textContent = checked + ' / ' + boxes.length;
+    }
+  }
+
+  function restoreIngredientChecks() {
+    articles.forEach((article) => {
+      const slug = article.dataset.slug;
+      const saved = safeReadStorage(STORAGE_PREFIX + slug, []);
+      const checkedSet = new Set(Array.isArray(saved) ? saved : []);
+      const boxes = Array.from(article.querySelectorAll('.ingredient-checkbox'));
+      boxes.forEach((box) => {
+        const key = box.dataset.ingredientKey;
+        box.checked = checkedSet.has(key);
+        box.addEventListener('change', function () {
+          const current = new Set(
+            boxes.filter((b) => b.checked).map((b) => b.dataset.ingredientKey),
+          );
+          safeWriteStorage(STORAGE_PREFIX + slug, Array.from(current));
+          updateProgress(slug);
+        });
+      });
+      updateProgress(slug);
+    });
+  }
+
+  function resetIngredients(slug) {
+    const article = articles.find((a) => a.dataset.slug === slug);
+    if (!article) return;
+    const boxes = Array.from(article.querySelectorAll('.ingredient-checkbox'));
+    boxes.forEach((b) => {
+      b.checked = false;
+    });
+    safeWriteStorage(STORAGE_PREFIX + slug, []);
+    updateProgress(slug);
+  }
+
+  // Filtering and active recipe selection
+  function selectRecipe(slug, options) {
+    const opts = options || {};
+    const exists = articles.some((a) => a.dataset.slug === slug);
+    state.activeSlug = exists ? slug : null;
+
+    navItems.forEach((item) => {
+      item.classList.toggle('active', item.dataset.slug === state.activeSlug);
+    });
+
+    articles.forEach((article) => {
+      article.classList.toggle('is-active', article.dataset.slug === state.activeSlug);
+    });
+
+    welcomeEmpty.hidden = Boolean(state.activeSlug);
+
+    if (opts.openDetail) {
+      body.dataset.view = 'detail';
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    if (opts.updateHash !== false && state.activeSlug) {
+      if (window.location.hash !== '#' + state.activeSlug) {
+        history.pushState(null, '', '#' + state.activeSlug);
+      }
+    }
+  }
+
+  function showListOnMobile() {
+    body.dataset.view = 'list';
+    if (window.location.hash) {
+      history.pushState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function applyFilters() {
+    const tokens = normalize(state.query).split(/\s+/).filter(Boolean);
+    let visible = 0;
+    let firstVisibleSlug = null;
+    let activeStillVisible = false;
+
+    navItems.forEach((item) => {
+      const matchCat = state.category === 'all' || item.dataset.category === state.category;
+      const matchStatus = state.status === 'all' || item.dataset.status === state.status;
+      const hay = item.dataset.search || '';
+      const matchQuery = tokens.every((tok) => hay.indexOf(tok) !== -1);
+      const show = matchCat && matchStatus && matchQuery;
+
+      item.hidden = !show;
+      if (show) {
+        visible += 1;
+        if (!firstVisibleSlug) firstVisibleSlug = item.dataset.slug;
+        if (item.dataset.slug === state.activeSlug) activeStillVisible = true;
+      }
+    });
+
+    visibleCount.textContent = pluralRecipes(visible);
+    emptyNav.hidden = visible > 0;
+    searchClear.hidden = !state.query;
+
+    if (!isMobile() && !activeStillVisible) {
+      selectRecipe(firstVisibleSlug, { updateHash: false });
+    }
+  }
+
+  // Event bindings
+  searchInput.addEventListener('input', function () {
+    state.query = searchInput.value;
+    applyFilters();
+  });
+
+  searchClear.addEventListener('click', function () {
+    searchInput.value = '';
+    state.query = '';
+    applyFilters();
+    searchInput.focus();
+  });
+
+  categoryChips.forEach((chip) => {
+    chip.addEventListener('click', function () {
+      state.category = chip.dataset.filterCategory;
+      categoryChips.forEach((c) => c.classList.toggle('active', c === chip));
+      applyFilters();
+    });
+  });
+
+  statusButtons.forEach((btn) => {
+    btn.addEventListener('click', function () {
+      state.status = btn.dataset.filterStatus;
+      statusButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      applyFilters();
+    });
+  });
+
+  navItems.forEach((item) => {
+    item.addEventListener('click', function () {
+      selectRecipe(item.dataset.slug, { openDetail: true });
+    });
+  });
+
+  document.addEventListener('click', function (event) {
+    const target = event.target.closest('[data-action]');
+    if (!target) return;
+    const action = target.dataset.action;
+
+    if (action === 'back') {
+      showListOnMobile();
+    } else if (action === 'reset-ingredients') {
+      resetIngredients(target.dataset.slug);
+    } else if (action === 'print-single') {
+      const slug = target.dataset.slug;
+      selectRecipe(slug, { updateHash: false });
+      body.dataset.printMode = 'single';
+      window.print();
+    }
+  });
+
+  printAllBtn.addEventListener('click', function () {
+    body.dataset.printMode = 'all';
+    window.print();
+  });
+
+  window.addEventListener('afterprint', function () {
+    body.dataset.printMode = 'all';
+  });
+
+  window.addEventListener('hashchange', function () {
+    const slug = window.location.hash.replace(/^#/, '');
+    if (slug && articles.some((a) => a.dataset.slug === slug)) {
+      selectRecipe(slug, { openDetail: true, updateHash: false });
+    } else if (isMobile()) {
+      body.dataset.view = 'list';
+    }
+  });
+
+  // Initial boot
+  restoreIngredientChecks();
+  const initialHash = window.location.hash.replace(/^#/, '');
+  const hasInitialHash = initialHash && articles.some((a) => a.dataset.slug === initialHash);
+
+  if (hasInitialHash) {
+    selectRecipe(initialHash, { openDetail: true, updateHash: false });
+  } else if (isMobile()) {
+    body.dataset.view = 'list';
+    welcomeEmpty.hidden = false;
+  } else if (articles.length > 0) {
+    selectRecipe(articles[0].dataset.slug, { updateHash: false });
+  }
+
+  applyFilters();
+})();
+
+  </script>
+</body>
+</html>
