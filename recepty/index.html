@@ -567,6 +567,49 @@ body {
   font-weight: 600;
 }
 
+.batch-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.25rem;
+  margin: 0.55rem 0 0.7rem;
+  padding: 0.22rem;
+  border-radius: 10px;
+  background: var(--bg-accent);
+  border: 1px solid var(--border);
+}
+
+.batch-btn {
+  min-height: 2.25rem;
+  padding: 0.32rem 0.65rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.batch-btn:hover {
+  color: var(--text);
+}
+
+.batch-btn.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.ingredient-variant {
+  display: none;
+}
+
+.ingredient-variant.is-active {
+  display: block;
+}
+
 .recipe-ingredients {
   padding: 1.1rem 1.15rem;
   background: var(--surface-soft);
@@ -1033,6 +1076,34 @@ code {
     gap: 0 !important;
   }
 
+  .batch-print-label {
+    display: block !important;
+    margin: 0 0 0.25rem;
+    font-size: 8.8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #7c351d;
+  }
+
+  body[data-print-mode="single"] .ingredient-variant {
+    display: none !important;
+  }
+
+  body[data-print-mode="single"] .ingredient-variant.is-active {
+    display: block !important;
+  }
+
+  body[data-print-mode="all"] .ingredient-variant {
+    display: block !important;
+  }
+
+  body[data-print-mode="all"] .ingredient-variant-half {
+    margin-top: 0.7rem;
+    padding-top: 0.55rem;
+    border-top: 0.75pt dashed #c9b99e;
+  }
+
   .ingredient-text::before {
     content: "• ";
     color: #7c351d;
@@ -1086,10 +1157,10 @@ code {
   <section class="print-cover print-only">
     <p class="print-cover-kicker">Domáca zbierka</p>
     <h1>Rodinná kuchárska kniha</h1>
-    <p class="print-cover-meta">6 receptov (0 overených, 6 konceptov) · aktualizované 23. decembra 2026</p>
+    <p class="print-cover-meta">6 receptov (1 overených, 5 konceptov) · aktualizované 24. decembra 2026</p>
     <div class="print-toc">
       <h2>Obsah</h2>
-      <div class="toc-group"><h3>Koláče a pečivo</h3><ul><li>Kysnuté koláče (Marta P.) <span class="toc-draft">(koncept)</span></li></ul></div>
+      <div class="toc-group"><h3>Koláče a pečivo</h3><ul><li>Kysnuté koláče (Marta P.)</li></ul></div>
 <div class="toc-group"><h3>Polievky</h3><ul><li>Zelerová polievka <span class="toc-draft">(koncept)</span></li></ul></div>
 <div class="toc-group"><h3>Prívarky a prílohy</h3><ul><li>Kapusta rajčinová <span class="toc-draft">(koncept)</span></li></ul></div>
 <div class="toc-group"><h3>Sladké jedlá</h3><ul><li>Dolky <span class="toc-draft">(koncept)</span></li>
@@ -1111,7 +1182,7 @@ code {
             <button type="button" class="btn-icon" id="font-inc" title="Zväčšiť písmo" aria-label="Zväčšiť písmo">A+</button>
           </div>
         </div>
-        <p class="brand-subtitle">6 receptov (0 overených, 6 konceptov) · aktualizované 23. decembra 2026</p>
+        <p class="brand-subtitle">6 receptov (1 overených, 5 konceptov) · aktualizované 24. decembra 2026</p>
       </div>
 
       <div class="search-wrap">
@@ -1149,12 +1220,12 @@ code {
       </div>
 
       <nav class="nav-list" id="nav-list">
-        <button type="button" class="nav-item" data-slug="kysnute-kolace-marta-p" data-category="Koláče a pečivo" data-status="draft" data-search="kysnute kolace (marta p.) kolace a pecivo v originali je dvojito podciarknuta polohruba muka. 1 kg hladkej alebo polohrubej muky (v originali podciarknuta polohruba) 1 kvasnice (pravdepodobne 1 kocka) 7 dl mlieka 1 prasok do peciva 2 dl oleja 1 lyzicka soli 4 lyzice cukru vsetko spolu zmiesame a nechame chvilu kysnut. potom nechame este trochu kysnut na plechu. v originali pri „1 kvasnice“ nie je uvedena jednotka ani hmotnost (zvycajne 1 kocka). pri „2 dl oleja“ je medzi cislicou 2 a „dl“ drobne preskrtnutie. chyba udaj o naplni, posypke, teplote a case pecenia. v pravom hornom rohu je uvedene meno marta p."><span class="nav-item-top"><span class="nav-title">Kysnuté koláče (Marta P.)</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Koláče a pečivo</span></span></button>
-<button type="button" class="nav-item" data-slug="zelerova-polievka" data-category="Polievky" data-status="draft" data-search="zelerova polievka polievky  zeler (v originali „celer“, mnozstvo neuvedene) olej sol (mnozstvo neuvedene) trochu korenia voda (mnozstvo neuvedene) bujon (mnozstvo neuvedene) hladka muka (na zaprazku) na drobno nakrajane kocky zeleru dame na olej podusit. pridame sol a trochu korenia. podlejeme vodou, pridame bujon a nechame povarit. nakoniec urobime zaprazku z oleja a hladkej muky. tento recept je napisany na tej istej strane zosita pod receptom dolky. v originali je uvedene iba „trochu korenia“ (povodny starsi prepis uvadzal aj „vegeta“, co vsak zo skenu nevyplyva, preto bola odstranena). slova „pridame bujon“ su dopisane medzi riadkami medzi „podlejeme vodou a nechame“ a „povarit urobime zasmazku“. mnozstvo zeleru, vody, bujonu ani zaprazky nie je uvedene."><span class="nav-item-top"><span class="nav-title">Zelerová polievka</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Polievky</span></span></button>
-<button type="button" class="nav-item" data-slug="kapusta-rajcinova" data-category="Prívarky a prílohy" data-status="draft" data-search="kapusta rajcinova privarky a prilohy  postruhana kapusta (mnozstvo neuvedene) trochu vody sol (mnozstvo neuvedene) rasca (kmin) (mnozstvo neuvedene) rajcinovy pretlak (mnozstvo neuvedene) suroviny na zaprazku (v originali iba „zasmazku“, bez rozpisu) postruhanu kapustu dame varit do trochy vody. pridame sol a rascu (kmin). varime 10 – 15 minut. pridame rajcinovy pretlak a trochu povarime. nakoniec urobime zaprazku, pridame ju do kapusty a nechame zovriet a povarit. v originali nie su uvedene mnozstva kapusty, vody, korenia ani rajcinoveho pretlaku. zaprazka („zasmazka“) sa bezne robi z oleja a muky, v zosite vsak jej presne zlozenie uvedene nie je. pod tymto receptom je na strane napisany iba prazdny nadpis „kelova polievka“ bez dalsieho textu."><span class="nav-item-top"><span class="nav-title">Kapusta rajčinová</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Prívarky a prílohy</span></span></button>
-<button type="button" class="nav-item" data-slug="dolky" data-category="Sladké jedlá" data-status="draft" data-search="dolky sladke jedla  kvasok trochu vlazneho mlieka cukor (mnozstvo neuvedene) 1/2 kocky kvasnic cesto polohruba muka (asi 1/2 kg) 1 vajce sol (mnozstvo neuvedene) asi 5 lyzic krystaloveho cukru vlazne mlieko (mnozstvo neuvedene) olej (na smazenie) z vlazneho mlieka, cukru a polovice kocky kvasnic pripravime kvasok. zmiesame polohrubu muku, vajce, sol a krystalovy cukor. pridame kvasok a postupne prilievame vlazne mlieko (podla potreby aj muku). cesto nechame nakysnut. smazime z oboch stran na oleji. na tej istej strane zosita pod tymto receptom je aj recept zelerova polievka. presne mnozstvo mlieka a cukru do kvasku, mlieka do cesta ani cas kysnutia nie su v originali uvedene. sipka zo spodnej poznamky „podla potr. aj muku“ vedie k riadku o prilievani vlazneho mlieka."><span class="nav-item-top"><span class="nav-title">Dolky</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Sladké jedlá</span></span></button>
-<button type="button" class="nav-item" data-slug="parene-buchty" data-category="Sladké jedlá" data-status="draft" data-search="parene buchty sladke jedla  2 dl mlieka (v originali opravene) 1/2 kvasnic (pravdepodobne 1/2 kocky) trochu krystaloveho cukru 350 g polohrubej muky trochu soli 1 vajce dzem (na plnenie, spomenuty v postupe) olej (na potretie, spomenuty v postupe) nechame nakysnut (priprava cesta z uvedenych surovin nie je rozpisana). cesto rozvalkame. pokrajame na kocky. naplnime dzemom a nechame este chvilu kysnut. dame parit na 8 minut. potrieme olejom. pri mlieku je cislica na zaciatku prepisovana (citatelna ako 2 dl) a za slovom „mlieka“ je preskrtnuty udaj – oplati sa overit pri peceni/pareni. pri „1/2 - kvasnic“ nie je uvedena jednotka (pravdepodobne 1/2 kocky). dzem a olej su spomenute az v postupe, bez mnozstva."><span class="nav-item-top"><span class="nav-title">Parené buchty</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Sladké jedlá</span><span class="nav-meta">asi 9 ks</span></span></button>
-<button type="button" class="nav-item" data-slug="langose-do-chladnicky" data-category="Slané jedlá a pečivo" data-status="draft" data-search="langose do chladnicky slane jedla a pecivo  1 kg hladkej muky 1/2 l vlazneho mlieka 1 pochutkova smotana 30 g kvasnic (nejasne – v originali prepisovane) trochu krystaloveho cukru (ku kvasku s mliekom a kvasnicami) 2 male lyzicky soli (postup na papieri chyba – potrebne doplnit po overeni s maminou.) na papieri je zapisany iba zoznam surovin bez postupu, casu kysnutia a udajov o skladovani v chladnicke ci smazeni. vlazne mlieko a kvasnice su v originali spojene sipkou/zatvorkou k poznamke „trosku cukru kr.“ (na pripravu kvasku). mnozstvo kvasnic je v rukopise preskrtnute/prepisovane (citatelna je cislica 3, pravdepodobne oprava medzi 30 g a 40 g)."><span class="nav-item-top"><span class="nav-title">Langoše do chladničky</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Slané jedlá a pečivo</span></span></button>
+        <button type="button" class="nav-item" data-slug="kysnute-kolace-marta-p" data-category="Koláče a pečivo" data-status="verified" data-search="kysnute kolace (marta p.) kolace a pecivo vzdy sa pouziva polohruba muka. pri polovicnej davke sa dava 0,6 kg polohrubej muky. 1 kg polohrubej muky 1 kvasnice (pravdepodobne 1 kocka) 7 dl mlieka 1 prasok do peciva 2 dl oleja 1 lyzicka soli 4 lyzice cukru 0,6 kg polohrubej muky (specialne upravene pre polovicnu davku) 1/2 kvasnic (pravdepodobne 1/2 kocky) 3,5 dl mlieka 1/2 prasku do peciva 1 dl oleja 1/2 lyzicky soli 2 lyzice cukru vsetko spolu zmiesame a nechame chvilu kysnut. potom nechame este trochu kysnut na plechu. overene v praxi: pouziva sa vzdy polohruba muka (hladka muka zo zosita sa nepouziva). pri polovicnej davke sa dava 0,6 kg (600 g) polohrubej muky namiesto 0,5 kg; ostatne suroviny su polovicne. v originali pri „1 kvasnice“ nie je uvedena jednotka ani hmotnost (zvycajne 1 kocka). pri „2 dl oleja“ je medzi cislicou 2 a „dl“ drobne preskrtnutie. chyba udaj o naplni, posypke, teplote a case pecenia. v pravom hornom rohu je uvedene meno marta p."><span class="nav-item-top"><span class="nav-title">Kysnuté koláče (Marta P.)</span><span class="badge badge-verified">Overené</span></span><span class="nav-item-bottom"><span class="nav-category">Koláče a pečivo</span><span class="nav-meta">1 dávka</span></span></button>
+<button type="button" class="nav-item" data-slug="zelerova-polievka" data-category="Polievky" data-status="draft" data-search="zelerova polievka polievky  zeler (v originali „celer“, mnozstvo neuvedene) olej sol (mnozstvo neuvedene) trochu korenia voda (mnozstvo neuvedene) bujon (mnozstvo neuvedene) hladka muka (na zaprazku)  na drobno nakrajane kocky zeleru dame na olej podusit. pridame sol a trochu korenia. podlejeme vodou, pridame bujon a nechame povarit. nakoniec urobime zaprazku z oleja a hladkej muky. tento recept je napisany na tej istej strane zosita pod receptom dolky. v originali je uvedene iba „trochu korenia“ (povodny starsi prepis uvadzal aj „vegeta“, co vsak zo skenu nevyplyva, preto bola odstranena). slova „pridame bujon“ su dopisane medzi riadkami medzi „podlejeme vodou a nechame“ a „povarit urobime zasmazku“. mnozstvo zeleru, vody, bujonu ani zaprazky nie je uvedene."><span class="nav-item-top"><span class="nav-title">Zelerová polievka</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Polievky</span></span></button>
+<button type="button" class="nav-item" data-slug="kapusta-rajcinova" data-category="Prívarky a prílohy" data-status="draft" data-search="kapusta rajcinova privarky a prilohy  postruhana kapusta (mnozstvo neuvedene) trochu vody sol (mnozstvo neuvedene) rasca (kmin) (mnozstvo neuvedene) rajcinovy pretlak (mnozstvo neuvedene) suroviny na zaprazku (v originali iba „zasmazku“, bez rozpisu)  postruhanu kapustu dame varit do trochy vody. pridame sol a rascu (kmin). varime 10 – 15 minut. pridame rajcinovy pretlak a trochu povarime. nakoniec urobime zaprazku, pridame ju do kapusty a nechame zovriet a povarit. v originali nie su uvedene mnozstva kapusty, vody, korenia ani rajcinoveho pretlaku. zaprazka („zasmazka“) sa bezne robi z oleja a muky, v zosite vsak jej presne zlozenie uvedene nie je. pod tymto receptom je na strane napisany iba prazdny nadpis „kelova polievka“ bez dalsieho textu."><span class="nav-item-top"><span class="nav-title">Kapusta rajčinová</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Prívarky a prílohy</span></span></button>
+<button type="button" class="nav-item" data-slug="dolky" data-category="Sladké jedlá" data-status="draft" data-search="dolky sladke jedla  kvasok trochu vlazneho mlieka cukor (mnozstvo neuvedene) 1/2 kocky kvasnic cesto polohruba muka (asi 1/2 kg) 1 vajce sol (mnozstvo neuvedene) asi 5 lyzic krystaloveho cukru vlazne mlieko (mnozstvo neuvedene) olej (na smazenie)  z vlazneho mlieka, cukru a polovice kocky kvasnic pripravime kvasok. zmiesame polohrubu muku, vajce, sol a krystalovy cukor. pridame kvasok a postupne prilievame vlazne mlieko (podla potreby aj muku). cesto nechame nakysnut. smazime z oboch stran na oleji. na tej istej strane zosita pod tymto receptom je aj recept zelerova polievka. presne mnozstvo mlieka a cukru do kvasku, mlieka do cesta ani cas kysnutia nie su v originali uvedene. sipka zo spodnej poznamky „podla potr. aj muku“ vedie k riadku o prilievani vlazneho mlieka."><span class="nav-item-top"><span class="nav-title">Dolky</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Sladké jedlá</span></span></button>
+<button type="button" class="nav-item" data-slug="parene-buchty" data-category="Sladké jedlá" data-status="draft" data-search="parene buchty sladke jedla  2 dl mlieka (v originali opravene) 1/2 kvasnic (pravdepodobne 1/2 kocky) trochu krystaloveho cukru 350 g polohrubej muky trochu soli 1 vajce dzem (na plnenie, spomenuty v postupe) olej (na potretie, spomenuty v postupe)  nechame nakysnut (priprava cesta z uvedenych surovin nie je rozpisana). cesto rozvalkame. pokrajame na kocky. naplnime dzemom a nechame este chvilu kysnut. dame parit na 8 minut. potrieme olejom. pri mlieku je cislica na zaciatku prepisovana (citatelna ako 2 dl) a za slovom „mlieka“ je preskrtnuty udaj – oplati sa overit pri peceni/pareni. pri „1/2 - kvasnic“ nie je uvedena jednotka (pravdepodobne 1/2 kocky). dzem a olej su spomenute az v postupe, bez mnozstva."><span class="nav-item-top"><span class="nav-title">Parené buchty</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Sladké jedlá</span><span class="nav-meta">asi 9 ks</span></span></button>
+<button type="button" class="nav-item" data-slug="langose-do-chladnicky" data-category="Slané jedlá a pečivo" data-status="draft" data-search="langose do chladnicky slane jedla a pecivo  1 kg hladkej muky 1/2 l vlazneho mlieka 1 pochutkova smotana 30 g kvasnic (nejasne – v originali prepisovane) trochu krystaloveho cukru (ku kvasku s mliekom a kvasnicami) 2 male lyzicky soli  (postup na papieri chyba – potrebne doplnit po overeni s maminou.) na papieri je zapisany iba zoznam surovin bez postupu, casu kysnutia a udajov o skladovani v chladnicke ci smazeni. vlazne mlieko a kvasnice su v originali spojene sipkou/zatvorkou k poznamke „trosku cukru kr.“ (na pripravu kvasku). mnozstvo kvasnic je v rukopise preskrtnute/prepisovane (citatelna je cislica 3, pravdepodobne oprava medzi 30 g a 40 g)."><span class="nav-item-top"><span class="nav-title">Langoše do chladničky</span><span class="badge badge-draft">Koncept</span></span><span class="nav-item-bottom"><span class="nav-category">Slané jedlá a pečivo</span></span></button>
       </nav>
 
       <div class="empty-nav" id="empty-nav" hidden>
@@ -1162,7 +1233,7 @@ code {
       </div>
 
       <footer class="sidebar-footer">
-        Offline verzia (bez skenov) · 23. decembra 2026
+        Offline verzia (bez skenov) · 24. decembra 2026
       </footer>
     </aside>
 
@@ -1171,7 +1242,7 @@ code {
         <p class="welcome-title">Vyber recept zo zoznamu</p>
         <p>Použi vyhľadávanie podľa názvu alebo surovín a filtruj podľa kategórie.</p>
       </div>
-      <article class="recipe-article" id="recept-kysnute-kolace-marta-p" data-slug="kysnute-kolace-marta-p" data-category="Koláče a pečivo" data-status="draft">
+      <article class="recipe-article" id="recept-kysnute-kolace-marta-p" data-slug="kysnute-kolace-marta-p" data-category="Koláče a pečivo" data-status="verified">
   <div class="recipe-topbar no-print">
     <button type="button" class="btn btn-ghost btn-back" data-action="back">← Späť na recepty</button>
     <div class="recipe-topbar-actions">
@@ -1181,11 +1252,11 @@ code {
   <header class="recipe-header">
     <div class="recipe-title-row">
       <h2 class="recipe-title">Kysnuté koláče (Marta P.)</h2>
-      <span class="badge badge-draft">Koncept</span>
+      <span class="badge badge-verified">Overené</span>
     </div>
-    <div class="recipe-meta"><span class="meta-chip meta-category">Koláče a pečivo</span></div>
-    <p class="recipe-lead-note">V origináli je dvojito podčiarknutá polohrubá múka.</p>
-    <div class="draft-banner" role="note">Koncept zo zošita – pred zaradením medzi overené recepty skontroluj poznámky nižšie.</div>
+    <div class="recipe-meta"><span class="meta-chip meta-category">Koláče a pečivo</span><span class="meta-chip">Množstvo: 1 dávka</span></div>
+    <p class="recipe-lead-note">Vždy sa používa polohrubá múka. Pri polovičnej dávke sa dáva 0,6 kg polohrubej múky.</p>
+    
   </header>
   <div class="recipe-grid">
     <section class="recipe-section recipe-ingredients">
@@ -1196,8 +1267,14 @@ code {
           <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="kysnute-kolace-marta-p">Resetovať</button>
         </div>
       </div>
-      <ul class="ingredient-list">
-<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:0"><span class="ingredient-text">1 kg hladkej alebo polohrubej múky <em>(v origináli podčiarknutá polohrubá)</em></span></label></li>
+      <div class="batch-toggle no-print" role="group" aria-label="Veľkosť dávky" data-batch-toggle="kysnute-kolace-marta-p">
+        <button type="button" class="batch-btn active" data-action="set-batch" data-slug="kysnute-kolace-marta-p" data-batch="full" aria-pressed="true">1 dávka</button>
+        <button type="button" class="batch-btn" data-action="set-batch" data-slug="kysnute-kolace-marta-p" data-batch="half" aria-pressed="false">½ dávky</button>
+      </div>
+      <div class="ingredient-variant is-active" data-batch-panel="full">
+        <p class="batch-print-label print-only">1 dávka</p>
+        <ul class="ingredient-list">
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:0"><span class="ingredient-text">1 kg polohrubej múky</span></label></li>
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:1"><span class="ingredient-text">1 kvasnice <em>(pravdepodobne 1 kocka)</em></span></label></li>
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:2"><span class="ingredient-text">7 dl mlieka</span></label></li>
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:3"><span class="ingredient-text">1 prášok do pečiva</span></label></li>
@@ -1205,6 +1282,19 @@ code {
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:5"><span class="ingredient-text">1 lyžička soli</span></label></li>
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:6"><span class="ingredient-text">4 lyžice cukru</span></label></li>
 </ul>
+      </div>
+      <div class="ingredient-variant ingredient-variant-half" data-batch-panel="half">
+        <p class="batch-print-label print-only">Polovičná dávka (½ dávky)</p>
+        <ul class="ingredient-list">
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:half:0"><span class="ingredient-text">0,6 kg polohrubej múky <em>(špeciálne upravené pre polovičnú dávku)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:half:1"><span class="ingredient-text">1/2 kvasníc <em>(pravdepodobne 1/2 kocky)</em></span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:half:2"><span class="ingredient-text">3,5 dl mlieka</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:half:3"><span class="ingredient-text">1/2 prášku do pečiva</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:half:4"><span class="ingredient-text">1 dl oleja</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:half:5"><span class="ingredient-text">1/2 lyžičky soli</span></label></li>
+<li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kysnute-kolace-marta-p:half:6"><span class="ingredient-text">2 lyžice cukru</span></label></li>
+</ul>
+      </div>
     </section>
     <section class="recipe-section recipe-steps">
       <h3>Postup</h3>
@@ -1217,6 +1307,8 @@ code {
   <section class="recipe-section recipe-notes">
     <h3>Poznámky zo zošita</h3>
     <ul>
+<li>Overené v praxi: používa sa vždy <strong>polohrubá múka</strong> (hladká múka zo zošita sa nepoužíva).</li>
+<li>Pri <strong>polovičnej dávke</strong> sa dáva <strong>0,6 kg (600 g) polohrubej múky</strong> namiesto 0,5 kg; ostatné suroviny sú polovičné.</li>
 <li>V origináli pri „1 kvasnice“ nie je uvedená jednotka ani hmotnosť (zvyčajne 1 kocka).</li>
 <li>Pri „2 dl oleja“ je medzi číslicou 2 a „dl“ drobné preškrtnutie.</li>
 <li>Chýba údaj o náplni, posýpke, teplote a čase pečenia.</li>
@@ -1268,6 +1360,7 @@ KYSNÚŤ NA PLECHU.</pre></blockquote>
           <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="zelerova-polievka">Resetovať</button>
         </div>
       </div>
+
       <ul class="ingredient-list">
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="zelerova-polievka:0"><span class="ingredient-text">zeler <em>(v origináli „celer“, množstvo neuvedené)</em></span></label></li>
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="zelerova-polievka:1"><span class="ingredient-text">olej</span></label></li>
@@ -1337,6 +1430,7 @@ urobíme zásmažku
           <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="kapusta-rajcinova">Resetovať</button>
         </div>
       </div>
+
       <ul class="ingredient-list">
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kapusta-rajcinova:0"><span class="ingredient-text">postrúhaná kapusta <em>(množstvo neuvedené)</em></span></label></li>
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="kapusta-rajcinova:1"><span class="ingredient-text">trochu vody</span></label></li>
@@ -1405,6 +1499,7 @@ ZOVRIEŤ A POVARIŤ.</pre>
           <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="dolky">Resetovať</button>
         </div>
       </div>
+
       <h3 class="ingredient-group">Kvások</h3>
 <ul class="ingredient-list">
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="dolky:0"><span class="ingredient-text">trochu vlažného mlieka</span></label></li>
@@ -1482,6 +1577,7 @@ OLEJI.
           <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="parene-buchty">Resetovať</button>
         </div>
       </div>
+
       <ul class="ingredient-list">
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="parene-buchty:0"><span class="ingredient-text">2 dl mlieka <em>(v origináli opravené)</em></span></label></li>
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="parene-buchty:1"><span class="ingredient-text">1/2 kvasníc <em>(pravdepodobne 1/2 kocky)</em></span></label></li>
@@ -1558,6 +1654,7 @@ TROCHU SOLI
           <button type="button" class="btn-link" data-action="reset-ingredients" data-slug="langose-do-chladnicky">Resetovať</button>
         </div>
       </div>
+
       <ul class="ingredient-list">
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="langose-do-chladnicky:0"><span class="ingredient-text">1 kg hladkej múky</span></label></li>
 <li class="ingredient-item"><label class="ingredient-label"><input type="checkbox" class="ingredient-checkbox" data-ingredient-key="langose-do-chladnicky:1"><span class="ingredient-text">1/2 l vlažného mlieka</span></label></li>
@@ -1604,6 +1701,7 @@ TROCHU SOLI
   'use strict';
 
   const STORAGE_PREFIX = 'cookingBook:checked:';
+  const BATCH_STORAGE_PREFIX = 'cookingBook:batch:';
   const FONT_SCALE_KEY = 'cookingBook:fontScale';
   const MOBILE_BREAKPOINT = 860;
 
@@ -1682,11 +1780,51 @@ TROCHU SOLI
     fontScale = applyFontScale(fontScale + 0.1);
   });
 
-  // Checkable ingredients persisted in localStorage
+  // Checkable ingredients persisted in localStorage (per batch variant when available)
+  function getActiveVariantPanel(article) {
+    return (
+      article.querySelector('.ingredient-variant.is-active') ||
+      article.querySelector('.recipe-ingredients') ||
+      article
+    );
+  }
+
+  function getVariantStorageKey(slug, panel) {
+    const batch = panel && panel.dataset ? panel.dataset.batchPanel : null;
+    return batch === 'half' ? STORAGE_PREFIX + slug + ':half' : STORAGE_PREFIX + slug;
+  }
+
+  function setBatch(slug, batch, persist) {
+    const article = articles.find((a) => a.dataset.slug === slug);
+    if (!article) return;
+    const panels = Array.from(article.querySelectorAll('.ingredient-variant'));
+    if (panels.length === 0) return;
+
+    const normalizedBatch = batch === 'half' ? 'half' : 'full';
+    panels.forEach((panel) => {
+      panel.classList.toggle('is-active', panel.dataset.batchPanel === normalizedBatch);
+    });
+
+    const buttons = Array.from(
+      article.querySelectorAll('[data-action="set-batch"][data-slug="' + slug + '"]'),
+    );
+    buttons.forEach((btn) => {
+      const isSelected = btn.dataset.batch === normalizedBatch;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+
+    if (persist !== false) {
+      safeWriteStorage(BATCH_STORAGE_PREFIX + slug, normalizedBatch);
+    }
+    updateProgress(slug);
+  }
+
   function updateProgress(slug) {
     const article = articles.find((a) => a.dataset.slug === slug);
     if (!article) return;
-    const boxes = Array.from(article.querySelectorAll('.ingredient-checkbox'));
+    const scope = getActiveVariantPanel(article);
+    const boxes = Array.from(scope.querySelectorAll('.ingredient-checkbox'));
     const checked = boxes.filter((b) => b.checked).length;
     const label = article.querySelector('[data-progress-for="' + slug + '"]');
     if (label) {
@@ -1697,32 +1835,46 @@ TROCHU SOLI
   function restoreIngredientChecks() {
     articles.forEach((article) => {
       const slug = article.dataset.slug;
-      const saved = safeReadStorage(STORAGE_PREFIX + slug, []);
-      const checkedSet = new Set(Array.isArray(saved) ? saved : []);
-      const boxes = Array.from(article.querySelectorAll('.ingredient-checkbox'));
-      boxes.forEach((box) => {
-        const key = box.dataset.ingredientKey;
-        box.checked = checkedSet.has(key);
-        box.addEventListener('change', function () {
-          const current = new Set(
-            boxes.filter((b) => b.checked).map((b) => b.dataset.ingredientKey),
-          );
-          safeWriteStorage(STORAGE_PREFIX + slug, Array.from(current));
-          updateProgress(slug);
+      const variantPanels = Array.from(article.querySelectorAll('.ingredient-variant'));
+      const scopes = variantPanels.length > 0 ? variantPanels : [article];
+
+      scopes.forEach((scope) => {
+        const storageKey = getVariantStorageKey(slug, scope);
+        const saved = safeReadStorage(storageKey, []);
+        const checkedSet = new Set(Array.isArray(saved) ? saved : []);
+        const boxes = Array.from(scope.querySelectorAll('.ingredient-checkbox'));
+        boxes.forEach((box) => {
+          const key = box.dataset.ingredientKey;
+          box.checked = checkedSet.has(key);
+          box.addEventListener('change', function () {
+            const current = new Set(
+              boxes.filter((b) => b.checked).map((b) => b.dataset.ingredientKey),
+            );
+            safeWriteStorage(storageKey, Array.from(current));
+            updateProgress(slug);
+          });
         });
       });
-      updateProgress(slug);
+
+      if (variantPanels.length > 0) {
+        const savedBatch = safeReadStorage(BATCH_STORAGE_PREFIX + slug, 'full');
+        setBatch(slug, savedBatch === 'half' ? 'half' : 'full', false);
+      } else {
+        updateProgress(slug);
+      }
     });
   }
 
   function resetIngredients(slug) {
     const article = articles.find((a) => a.dataset.slug === slug);
     if (!article) return;
-    const boxes = Array.from(article.querySelectorAll('.ingredient-checkbox'));
+    const scope = getActiveVariantPanel(article);
+    const storageKey = getVariantStorageKey(slug, scope);
+    const boxes = Array.from(scope.querySelectorAll('.ingredient-checkbox'));
     boxes.forEach((b) => {
       b.checked = false;
     });
-    safeWriteStorage(STORAGE_PREFIX + slug, []);
+    safeWriteStorage(storageKey, []);
     updateProgress(slug);
   }
 
@@ -1834,6 +1986,8 @@ TROCHU SOLI
 
     if (action === 'back') {
       showListOnMobile();
+    } else if (action === 'set-batch') {
+      setBatch(target.dataset.slug, target.dataset.batch, true);
     } else if (action === 'reset-ingredients') {
       resetIngredients(target.dataset.slug);
     } else if (action === 'print-single') {
