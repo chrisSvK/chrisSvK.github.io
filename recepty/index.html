@@ -184,10 +184,66 @@ body {
 }
 
 .filter-block {
+  margin-bottom: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.filter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.35rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.filter-summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-summary:hover {
+  color: var(--text);
+}
+
+.filter-summary-state {
+  margin-left: 0.35rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.filter-summary-state:empty {
+  display: none;
+}
+
+.filter-summary-chevron {
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.filter-block[open] .filter-summary {
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.filter-block[open] .filter-summary-chevron {
+  transform: rotate(180deg);
+}
+
+.filter-content {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  margin-bottom: 0.7rem;
+  padding: 0.6rem 0.7rem 0.7rem;
 }
 
 .chips {
@@ -1219,9 +1275,14 @@ code {
         <button type="button" class="search-clear" id="search-clear" hidden aria-label="Vymazať vyhľadávanie">×</button>
       </div>
 
-      <div class="filter-block">
-        <div class="chips" id="category-chips" role="group" aria-label="Kategórie">
-          <button type="button" class="chip active" data-filter-category="all">Všetky (27)</button>
+      <details class="filter-block" id="filter-details">
+        <summary class="filter-summary">
+          <span>Filtre<span class="filter-summary-state" id="filter-summary-state"></span></span>
+          <span class="filter-summary-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="filter-content">
+          <div class="chips" id="category-chips" role="group" aria-label="Kategórie">
+            <button type="button" class="chip active" data-filter-category="all">Všetky (27)</button>
 <button type="button" class="chip" data-filter-category="Koláče a pečivo">Koláče a pečivo (2)</button>
 <button type="button" class="chip" data-filter-category="Mäso a ryby">Mäso a ryby (7)</button>
 <button type="button" class="chip" data-filter-category="Polievky">Polievky (3)</button>
@@ -1229,13 +1290,14 @@ code {
 <button type="button" class="chip" data-filter-category="Sladké jedlá">Sladké jedlá (7)</button>
 <button type="button" class="chip" data-filter-category="Slané jedlá a pečivo">Slané jedlá a pečivo (2)</button>
 <button type="button" class="chip" data-filter-category="Šaláty">Šaláty (1)</button>
+          </div>
+          <div class="status-filter" role="group" aria-label="Stav receptu">
+            <button type="button" class="status-btn active" data-filter-status="all">Všetky</button>
+            <button type="button" class="status-btn" data-filter-status="verified">Overené</button>
+            <button type="button" class="status-btn" data-filter-status="draft">Koncepty</button>
+          </div>
         </div>
-        <div class="status-filter" role="group" aria-label="Stav receptu">
-          <button type="button" class="status-btn active" data-filter-status="all">Všetky</button>
-          <button type="button" class="status-btn" data-filter-status="verified">Overené</button>
-          <button type="button" class="status-btn" data-filter-status="draft">Koncepty</button>
-        </div>
-      </div>
+      </details>
 
       <div class="nav-count-row">
         <span id="visible-count">27 receptov</span>
@@ -3181,6 +3243,7 @@ soľ, korenie, ocot, cukor, majolka a trochu mlieka</pre></blockquote>
   const printAllBtn = document.getElementById('print-all-btn');
   const fontDecBtn = document.getElementById('font-dec');
   const fontIncBtn = document.getElementById('font-inc');
+  const filterSummaryState = document.getElementById('filter-summary-state');
 
   function normalize(value) {
     return String(value || '')
@@ -3394,6 +3457,13 @@ soľ, korenie, ocot, cukor, majolka a trochu mlieka</pre></blockquote>
     visibleCount.textContent = pluralRecipes(visible);
     emptyNav.hidden = visible > 0;
     searchClear.hidden = !state.query;
+
+    const activeFilters = [];
+    if (state.category !== 'all') activeFilters.push(state.category);
+    if (state.status !== 'all') {
+      activeFilters.push(state.status === 'verified' ? 'Overené' : 'Koncepty');
+    }
+    filterSummaryState.textContent = activeFilters.length ? '· ' + activeFilters.join(' · ') : '';
 
     if (!isMobile() && !activeStillVisible) {
       selectRecipe(firstVisibleSlug, { updateHash: false });
